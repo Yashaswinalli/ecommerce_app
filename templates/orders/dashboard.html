@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard - E-Commerce App{% endblock %}
+
+{% block content %}
+<h1 class="text-3xl font-bold mb-6">Admin Order Dashboard</h1>
+<div class="bg-white rounded shadow overflow-hidden">
+    <table class="w-full text-left border-collapse">
+        <thead class="bg-gray-100">
+            <tr>
+                <th class="py-3 px-4 border-b">Order ID</th>
+                <th class="py-3 px-4 border-b">User</th>
+                <th class="py-3 px-4 border-b">Date</th>
+                <th class="py-3 px-4 border-b">Total</th>
+                <th class="py-3 px-4 border-b">Status</th>
+                <th class="py-3 px-4 border-b">Paid</th>
+                <th class="py-3 px-4 border-b">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr class="hover:bg-gray-50">
+                <td class="py-3 px-4 border-b">#{{ order.id }}</td>
+                <td class="py-3 px-4 border-b">{{ order.user.username }}</td>
+                <td class="py-3 px-4 border-b">{{ order.created|date:"M d, Y" }}</td>
+                <td class="py-3 px-4 border-b">${{ order.get_total_cost }}</td>
+                <td class="py-3 px-4 border-b">{{ order.status }}</td>
+                <td class="py-3 px-4 border-b">
+                    {% if order.paid %}
+                    <span class="text-green-600"><i class="fas fa-check"></i></span>
+                    {% else %}
+                    <span class="text-red-500"><i class="fas fa-times"></i></span>
+                    {% endif %}
+                </td>
+                <td class="py-3 px-4 border-b">
+                    <a href="{% url 'admin:orders_order_change' order.id %}"
+                        class="text-blue-600 hover:align-text-bottom">Manage</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7" class="py-4 px-4 text-center text-gray-500">No orders found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+Django>=4.2,<5.0
+djangorestframework
+psycopg2-binary
+django-environ
+gunicorn
+Pillow
+openai
+markdown
+django-cors-headers
+drf-yasg
